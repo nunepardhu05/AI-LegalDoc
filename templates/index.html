@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LegalDoc AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>⚖️ LegalDoc AI</h1>
+        <p style="text-align:center; color:#64748b;">Simplify contracts in seconds.</p>
+        <form action="/analyze" method="POST" enctype="multipart/form-data">
+            <div class="result-card">
+                <label><b>Upload Document:</b></label><br><br>
+                <input type="file" name="file">
+            </div>
+            <p style="text-align:center; color:#cbd5e1; font-weight:bold;">OR</p>
+            <textarea name="text" rows="8" placeholder="Paste legal text here..." style="width:100%; padding:15px; border-radius:15px; border:1px solid #ddd;"></textarea>
+            <button type="submit" style="width:100%; margin-top:20px;">Analyze Now</button>
+        </form>
+    </div>
+</body>
+</html>
