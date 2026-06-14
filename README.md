@@ -458,4 +458,4 @@ if __name__ == "__main__":
 
 Bachelor of Technology (B.Tech)
 
-Computer Science and Engineering
+Computer Science and Engineering(Artificial Intelligence and Machine Learning)
