@@ -1,325 +1,236 @@
-# 📄 AI Legal Document Simplifier
+# 📄 AI LegalDoc: Multi-Language Legal Document Simplifier & Audio Assistant
 
-## Overview
+## 🌟 Overview
 
-AI Legal Document Simplifier is a Flask-based NLP application designed to help ordinary people understand complex legal documents. The system accepts documents or images as input, determines whether they are legal documents, extracts text, simplifies legal language, generates summaries, identifies important clauses, and provides text-to-speech output in multiple languages.
+**AI LegalDoc** is an AI-powered web application that simplifies complex legal documents into easy-to-understand language.
 
----
+The system can:
 
-# Features
+- Extract text from PDF, DOCX, TXT, and image files.
+- Detect scanned documents and perform OCR.
+- Generate summaries.
+- Identify important clauses.
+- Translate content into multiple languages.
+- Convert text into speech for accessibility.
 
-✅ Upload PDF documents
-
-✅ Upload DOCX documents
-
-✅ Upload TXT files
-
-✅ Upload scanned images (JPG, PNG)
-
-✅ OCR support for scanned documents
-
-✅ Detect whether a document is legal or not
-
-✅ Simplify legal terminology into plain English
-
-✅ Extract important clauses
-
-✅ Generate document summaries
-
-✅ Convert text into speech
-
-✅ English, Hindi, and Telugu voice support
+This project was developed using **Python**, **Flask**, **NLP**, **OCR**, and **Text-to-Speech technologies**.
 
 ---
 
-# Technologies Used
+# 🚀 Features
 
-| Component | Technology |
-|------------|------------|
-| Programming Language | Python |
-| Backend Framework | Flask |
-| OCR Engine | Tesseract OCR |
-| PDF Processing | PyPDF2 |
-| DOCX Processing | python-docx |
-| Image Processing | Pillow |
-| OCR Library | pytesseract |
-| PDF-to-Image Conversion | pdf2image |
-| Text-to-Speech | gTTS |
-| Frontend | HTML, CSS |
-| Template Engine | Jinja2 |
+### 📂 Multi-Format Document Support
+
+Supports:
+
+- PDF (.pdf)
+- Word Documents (.docx)
+- Text Files (.txt)
+- Images (.png, .jpg, .jpeg)
 
 ---
 
-# System Architecture
+### 🔍 OCR for Scanned Documents
 
-```
-User
-  ↓
-Upload Document
-  ↓
-File Reader
-  ↓
-OCR (For Images and Scanned PDFs)
-  ↓
-Text Extraction
-  ↓
-Legal Document Detection
-  ↓
-Text Simplification
-  ↓
-Clause Extraction
-  ↓
-Summary Generation
-  ↓
-Text-to-Speech Conversion
-  ↓
-Display Results
-```
+If a PDF or image contains no selectable text, the system automatically performs OCR using:
+
+- Tesseract OCR
+- OpenCV preprocessing
 
 ---
 
-# How the System Works
+### 📑 Legal Document Detection
 
-## Step 1: Input
+Checks whether the uploaded file is a legal document using keyword-based analysis.
 
-The user can upload:
+Examples:
 
-- PDF files
-- DOCX files
-- TXT files
-- JPG images
-- PNG images
-
-or manually paste text.
-
----
-
-## Step 2: Text Extraction
-
-### TXT Files
-
-```python
-file.read().decode("utf-8")
-```
-
-### DOCX Files
-
-```python
-doc = docx.Document(file)
-```
-
-### PDF Files
-
-```python
-reader = PyPDF2.PdfReader(file)
-```
-
-### Images
-
-```python
-img = Image.open(file)
-text = pytesseract.image_to_string(img)
-```
-
-### Scanned PDFs
-
-```python
-images = convert_from_bytes(file.read())
-```
+- Agreement
+- Contract
+- Liability
+- Terms
+- Conditions
+- Compensation
 
 ---
 
-## Step 3: Legal Document Detection
+### ✏️ Text Simplification
 
-The system searches for legal keywords.
+Complex legal terms are replaced with simpler words.
 
 Example:
 
-```python
-legal_terms = [
-    "agreement",
-    "contract",
-    "liability",
-    "obligation",
-    "termination",
-    "damages"
-]
-```
-
-The legal score increases whenever a legal keyword is found.
-
-```python
-score += 1
-```
-
-If at least three legal terms are detected:
-
-```python
-return score >= 3
-```
-
-the document is classified as a legal document.
+| Legal Word | Simplified Word |
+|------------|---------------|
+| indemnify | compensate |
+| terminate | end |
+| liable | responsible |
+| pursuant | according to |
 
 ---
 
-## Step 4: Text Simplification
+### 📄 Summary Generation
 
-A dictionary is used to replace difficult legal words with simpler alternatives.
-
-Example:
-
-```python
-legal_dictionary = {
-    "indemnify": "compensate",
-    "liable": "responsible",
-    "terminate": "end"
-}
-```
-
-### Original
-
-```
-The party shall indemnify the other party.
-```
-
-### Simplified
-
-```
-The party shall compensate the other party.
-```
+Generates concise summaries from lengthy legal documents.
 
 ---
 
-## Step 5: Clause Extraction
+### 📌 Clause Extraction
 
-The system identifies important clauses such as:
+Identifies important sections such as:
 
 - Payment Clause
 - Liability Clause
 - Termination Clause
+- Obligation Clause
 
-Example:
+---
 
-```python
-if "payment" in text:
+### 🌐 Multi-Language Translation
+
+Supports:
+
+- English 🇬🇧
+- Hindi 🇮🇳
+- Telugu 🇮🇳
+
+---
+
+### 🔊 Text-to-Speech
+
+Converts text into voice using Google Text-to-Speech (gTTS).
+
+Users can listen to the simplified document in:
+
+- English
+- Hindi
+- Telugu
+
+---
+
+### 🎨 User-Friendly Interface
+
+Built with:
+
+- HTML
+- CSS
+- JavaScript
+
+Provides a clean and responsive interface.
+
+---
+
+# 🛠 Technologies Used
+
+| Category | Technologies |
+|------------|-------------|
+| Backend | Python, Flask |
+| OCR Engine | Tesseract OCR |
+| Computer Vision | OpenCV |
+| NLP | spaCy |
+| PDF Processing | PyPDF2 |
+| Word Document Processing | python-docx |
+| Translation | deep-translator |
+| Text-to-Speech | gTTS |
+| Frontend | HTML, CSS, JavaScript |
+| Image Processing | Pillow |
+| PDF to Image Conversion | pdf2image |
+
+---
+
+# ⚙ System Workflow
+
+```text
+User Uploads Document
+            │
+            ▼
+┌───────────────────────┐
+│ File Reader Module    │
+└───────────────────────┘
+            │
+            ▼
+┌───────────────────────┐
+│ PDF / DOCX / TXT      │
+│ Image Processing      │
+└───────────────────────┘
+            │
+            ▼
+┌───────────────────────┐
+│ OCR Engine            │
+│ (Tesseract + OpenCV)  │
+└───────────────────────┘
+            │
+            ▼
+┌───────────────────────┐
+│ Extracted Text        │
+└───────────────────────┘
+            │
+            ▼
+┌───────────────────────┐
+│ Legal Document Check  │
+└───────────────────────┘
+            │
+            ▼
+┌───────────────────────┐
+│ Simplification Module │
+└───────────────────────┘
+            │
+            ▼
+┌───────────────────────┐
+│ Clause Extraction     │
+└───────────────────────┘
+            │
+            ▼
+┌───────────────────────┐
+│ Summary Generation    │
+└───────────────────────┘
+            │
+            ▼
+┌───────────────────────┐
+│ Translation Module    │
+└───────────────────────┘
+            │
+            ▼
+┌───────────────────────┐
+│ Text-to-Speech Module │
+└───────────────────────┘
+            │
+            ▼
+      Final Output
 ```
 
 ---
 
-## Step 6: Summary Generation
+# 📁 Project Structure
 
-Currently, the application generates a simple summary using the first few sentences.
-
-```python
-sentences = text.split(".")
-```
-
-Summary generation:
-
-```python
-summary = ". ".join(sentences[:2])
-```
-
----
-
-## Step 7: Text-to-Speech
-
-Google Text-to-Speech (gTTS) is used to convert text into speech.
-
-```python
-tts = gTTS(text=text, lang=lang)
-```
-
-Supported languages:
-
-### English
-
-```python
-lang = "en"
-```
-
-### Hindi
-
-```python
-lang = "hi"
-```
-
-### Telugu
-
-```python
-lang = "te"
-```
-
----
-
-# Project Structure
-
-```
-legal-document-simplifier
+```text
+legal-document-simplifier/
 │
 ├── app.py
-├── requirements.txt
-├── README.md
 │
-├── templates
-│   ├── index.html
-│   └── result.html
+├── templates/
+│     ├── index.html
+│     └── result.html
 │
-├── static
-│   └── style.css
-│
-└── uploads
+├── static/
+    └── style.css
 ```
 
 ---
 
-# Installation
+# 📦 Installation
 
-### Clone the Repository
+## Clone Repository
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/legal-document-simplifier.git
-```
 
-Move into the project directory:
-
-```bash
 cd legal-document-simplifier
 ```
 
 ---
 
-### Create a Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-Activate the virtual environment.
-
-#### Windows
-
-```bash
-venv\Scripts\activate
-```
-
-#### Linux/Mac
-
-```bash
-source venv/bin/activate
-```
-
----
-
-### Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
----
-
-# Required Libraries
+## Install Dependencies
 
 ```bash
 pip install flask
@@ -329,133 +240,94 @@ pip install pillow
 pip install pytesseract
 pip install pdf2image
 pip install gtts
-pip install gunicorn
+pip install deep-translator
+pip install opencv-python
+pip install numpy
+pip install spacy
 ```
 
 ---
 
-# Running the Project
+## Download spaCy Model
+
+```bash
+python -m spacy download en_core_web_sm
+```
+
+---
+
+## Install Tesseract OCR
+
+Download and install:
+
+https://github.com/UB-Mannheim/tesseract/wiki
+
+Then update:
+
+```python
+pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+```
+
+according to your system path.
+
+---
+
+# ▶ Running the Project
+
+Open VS Code terminal:
 
 ```bash
 python app.py
 ```
 
-Open your browser and visit:
+Then open:
 
-```
+```text
 http://127.0.0.1:5000
 ```
 
 ---
 
-# Generate requirements.txt
+# 📊 Modules Used
 
-```bash
-pip freeze > requirements.txt
-```
-
----
-
-# Git Commands
-
-Initialize Git:
-
-```bash
-git init
-```
-
-Add files:
-
-```bash
-git add .
-```
-
-Commit changes:
-
-```bash
-git commit -m "Initial commit"
-```
-
-Create the main branch:
-
-```bash
-git branch -M main
-```
-
-Connect the GitHub repository:
-
-```bash
-git remote add origin https://github.com/YOUR_USERNAME/legal-document-simplifier.git
-```
-
-Push the code:
-
-```bash
-git push -u origin main
-```
-
-Update the repository:
-
-```bash
-git add .
-git commit -m "Updated project"
-git push
-```
+| Module | Purpose |
+|---------|---------|
+| Flask | Web framework |
+| PyPDF2 | PDF text extraction |
+| python-docx | DOCX file reading |
+| Pillow | Image handling |
+| pytesseract | OCR |
+| pdf2image | Convert PDF pages into images |
+| OpenCV | Image preprocessing |
+| spaCy | NLP processing |
+| deep-translator | Translation |
+| gTTS | Text-to-Speech |
 
 ---
 
-# Deployment on Render
+# 🎯 Future Improvements
 
-## Build Command
-
-```bash
-pip install -r requirements.txt
-```
-
-## Start Command
-
-```bash
-gunicorn app:app
-```
-
-Modify `app.py`:
-
-```python
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
-```
+- AI-based legal text simplification using LLMs.
+- Named Entity Recognition.
+- Clause risk analysis.
+- Speech playback controls.
+- Support for more Indian languages.
+- Document comparison.
+- Export summarized files as PDF.
+- User authentication system.
+- Cloud deployment.
 
 ---
 
-# Future Enhancements
+# 👨‍💻 Author
 
-- SpaCy-based NLP
-- NLTK preprocessing
-- Transformer-based summarization
-- T5 Transformer model
-- BART model
-- PEGASUS summarization model
-- Named Entity Recognition (NER)
-- Legal clause classification
-- Translation support
-- AI chatbot integration
+## **Parthasaradhi Nune**
+
+**Bachelor of Technology (B.Tech)**
+
+**Computer Science and Engineering (Artificial Intelligence and Machine Learning)**
+
 
 ---
 
-# Applications
-
-- Legal Technology Platforms
-- Contract Analysis Systems
-- Government Policy Simplification
-- Public Legal Awareness Tools
-- Agreement and Contract Review Systems
-
----
-
-# Author
-
-**Parthasaradhi Nune**
-
-Bachelor of Technology (B.Tech)
-
-Computer Science and Engineering(Artificial Intelligence and Machine Learning)
+# ⭐ If you found this project useful, consider giving it a star on GitHub!
